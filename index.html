@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>for ana</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf5e8;color:#5b5163;font-family:system-ui,sans-serif;text-align:center;min-height:100vh;background-image:radial-gradient(#d8cbd4 1px,transparent 1px);background-size:20px 20px}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px}
+section{width:100%;max-width:380px;animation:rise .6s ease}
+[hidden]{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,.hand{font-family:cursive;color:#c5788c}
+h1{font-size:46px;margin:18px 0 8px}
+p{line-height:1.7}
+button{border:0;border-radius:30px;background:#d98e9c;color:white;font-size:16px;font-weight:bold;padding:14px 28px;cursor:pointer;box-shadow:0 5px #b86f80;margin:12px 0}
+.envelope{position:relative;width:260px;height:170px;margin:24px auto;background:#cfe5f4;border-radius:9px;overflow:hidden;box-shadow:0 10px 24px #5b516322}
+.flap{position:absolute;inset:0;background:#e9b7bf;clip-path:polygon(0 0,100% 0,50% 65%)}
+.seal{position:absolute;top:50%;left:45%;background:#fbe8a0;border-radius:50%;padding:7px}
+.animals{font-size:60px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.letter{background:#fffaf0;padding:25px;text-align:left;border-radius:8px;box-shadow:0 8px 22px #5b516322;background-image:repeating-linear-gradient(transparent 0 31px,#cfe5f455 32px 33px)}
+.hand{font-size:32px;margin:0}
+.sign{text-align:right}
+</style>
+</head>
+<body>
+<main>
+<section id="one">
+<div class="envelope">
+<div class="flap"></div>
+<div class="seal">💗</div>
+</div>
+<div class="animals">🐭 🐶</div>
+<h1>for ana</h1>
+<p>ada yang mau ael sampein nih<br>mitin sama pupu yang nganterin</p>
+<button onclick="go(2)">open letter</button>
+</section>
+<section id="two" hidden>
+<div class="animals">🐭 💌 🐶</div>
+<article class="letter">
+<p class="hand">ana,</p>
+<p>akhir-akhir ini ael sering bikin kamu kesel yaa. kadang kamu udah lagi bete, ael malah ngomong sesuatu yang bikin kamu makin kesel</p>
+<p>maaf yaa sayang</p>
+<p>ael kepikiran juga, pasti capek kalau kamu harus bilang hal yang sama berkali-kali tapi ael masih aja ngulang. apalagi kalau pas kamu cerita, ael malah sibuk ngebela diri sendiri</p>
+<p>ael ga mau cuma manis pas minta maaf doang. ael sayang kamu, dan ael pengen kamu ngerasain itu juga dari cara ael ngobrol dan bersikap ke kamu</p>
+<p>kalau ael salah, ael mau belajar dengerin dulu, ga langsung ngeyel. kalau kamu lagi pengen sendiri, ael juga ga bakal maksa kamu buat bales chat</p>
+<p>kamu ga harus langsung bilang gapapa kok. kalau masih kesel, gapapa</p>
+<p>maaf yaa buat akhir-akhir ini, ana</p>
+<p class="hand sign">— ael</p>
+</article>
+<button onclick="go(3)">lanjut</button>
+</section>
+<section id="three" hidden>
+<div class="letter" style="text-align:center">
+<h1 style="font-size:34px">i love you, ana</h1>
+<p>ael mau lebih baik lagi dalam cara ael sayang kamu</p>
+</div>
+<div class="animals">🐭 💗 🐶</div>
+<button onclick="go(2)">baca surat lagi</button>
+</section>
+</main>
+<script>
+function go(n){
+['one','two','three'].forEach((id,i)=>{
+document.getElementById(id).hidden=i!==n-1;
+});
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
